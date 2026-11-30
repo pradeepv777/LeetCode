@@ -1,25 +1,24 @@
 class Solution:
-    def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:
-        res =[]
+    def combinationSum(self, candidates: list[int], target: int) -> list[list[int]]:
+        res = []
+        path = []
+        def dfs(i, curr_sum, path):
 
-        def dfs(i, cur_sum, path):
-            if cur_sum == target:
+            if curr_sum == target:
                 res.append(path[:])
-                return
-            if cur_sum > target:
                 return
             if i == len(candidates):
                 return
+            if curr_sum > target:
+                return
+            
             path.append(candidates[i])
-            dfs(i, cur_sum + candidates[i], path)
+            dfs(i, curr_sum + candidates[i] , path)
+
             path.pop()
+            dfs(i + 1, curr_sum, path)
 
-            dfs(i+1, cur_sum, path)
-        dfs(0,0 , [])
+        dfs(0, 0,[])
         return res
-
-
-
-
-
-       
+            
+        
