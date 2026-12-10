@@ -1,18 +1,20 @@
 class Solution:
-    def maxArea(self, height: List[int]) -> int:
-        leftmax = 0
-        rightmax = len(height) - 1
-        area = 0
-        max_area = float("-inf")
+    def maxArea(self, height: list[int]) -> int:
 
-        while leftmax < rightmax:
-            area = min(height[leftmax], height[rightmax]) * (rightmax - leftmax)
-            
-            if height[leftmax] > height[rightmax]:
-                rightmax -= 1
+        max_water = float("-inf")
+        left = 0
+        right = len(height) - 1
+        while left < right:
+
+            min_height = min(height[left], height[right])
+            curr_max = min_height * (right - left )
+            if curr_max > max_water:
+                max_water = curr_max
+            elif height[left] > height[right]:
+                right -= 1
             else:
-                leftmax += 1
-            if area > max_area:
-                max_area = area
+                left +=1
 
-        return max_area
+        return max_water 
+
+        
