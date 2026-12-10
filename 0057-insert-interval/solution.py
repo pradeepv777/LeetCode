@@ -1,18 +1,24 @@
 class Solution:
     def insert(self, intervals: list[list[int]], newInterval: list[int]) -> list[list[int]]:
 
-        intervals.append(newInterval)
-        intervals.sort(key = lambda x: x[0])
-        merged = [intervals[0]]
+        res = []
+        i = 0
+        n = len(intervals)
 
-        for start, end in intervals[1:]:
-            if start <= merged[-1][1]:
-                merged[-1][1] = max(merged[-1][1], end)
-            else:
-                merged.append([start, end])
-        return merged
+        while i < n and intervals[i][1] < newInterval[0]:
+            res.append(intervals[i])
+            i += 1
 
-   
+        while i < n and intervals[i][0] <= newInterval[1]:
+            newInterval[0] = min(intervals[i][0], newInterval[0]) 
+            newInterval[1] = max(intervals[i][1], newInterval[1])
+            i += 1
+        res.append(newInterval)
+        
+        while i < n:
+            res.append(intervals[i])
+            i += 1
+        return res  
 
 
         
