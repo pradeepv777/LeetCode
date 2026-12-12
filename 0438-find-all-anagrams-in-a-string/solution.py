@@ -1,7 +1,7 @@
 class Solution:
     def findAnagrams(self, s: str, p: str) -> list[int]:
 
-        s_map = Counter()
+        s_map = Counter() # Slding Window Approach
         p_map = Counter(p)
         res = []
 
