@@ -15,7 +15,7 @@ class Solution:
         # 3. Read digits and build the number
         res = 0
         while i < n and s[i].isdigit():
-            res = res * 10 + int(s[i])
+            res = res * 10 + ord(s[i]) - ord('0')
             i += 1
         #4. 
         res *= sign #Put the sign in the string earlier
