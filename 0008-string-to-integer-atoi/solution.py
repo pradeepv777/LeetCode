@@ -17,7 +17,7 @@ class Solution:
         while i < n and s[i].isdigit():
             res = res * 10 + ord(s[i]) - ord('0')
             i += 1
-        #4. 
+            
         res *= sign #Put the sign in the string earlier
         return max(-2**31, min(res, 2**31 - 1))
         # Above line ensures res is in 32-bit range
